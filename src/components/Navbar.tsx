@@ -6,6 +6,7 @@ import {
   FaBriefcase,
   FaEnvelope,
   FaEllipsisH,
+  FaCode,
 } from "react-icons/fa";
 
 const Nav = styled.nav`
@@ -69,7 +70,7 @@ const NavLinks = styled.div`
 
 export default function Navbar() {
   const [activeSection, setActiveSection] = useState<string>(
-    window.location.hash || "#about"
+    window.location.hash || "#about",
   );
 
   useEffect(() => {
@@ -95,6 +96,13 @@ export default function Navbar() {
         >
           <FaBriefcase size={16} />
           <span>Experience</span>
+        </a>
+        <a
+          href="#projects"
+          className={activeSection === "#projects" ? "active" : ""}
+        >
+          <FaCode size={16} />
+          <span>Projects</span>
         </a>
         <a
           href="#skills"

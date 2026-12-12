@@ -9,6 +9,7 @@ import Footer from "./components/Footer.tsx";
 import Papers from "./components/Papers.tsx";
 import CreativeExpressions from "./components/CreativeExpressions.tsx";
 import Navbar from "./components/Navbar.tsx";
+import Projects from "./components/Project.tsx";
 
 function App() {
   const [activeSection, setActiveSection] = useState("none");
@@ -35,7 +36,7 @@ function App() {
           window.history.replaceState(null, "", `#${id}`);
         }
       },
-      { threshold: 0.6 }
+      { threshold: 0.6 },
     );
     sections.forEach(({ ref }) => {
       if (ref.current) observer.observe(ref.current);
@@ -62,6 +63,7 @@ function App() {
       <Profile onKnowMoreClick={scrollToAbout} />
       <AboutMe ref={aboutRef} />
       <Experience />
+      <Projects />
       <SkillsSection />
       <div id="more">
         <CreativeExpressions />
